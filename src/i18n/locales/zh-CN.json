@@ -85,6 +85,10 @@
     "save": "保存",
     "saving": "保存中...",
     "scanning": "扫描中...",
+    "units": {
+      "gb": "GB",
+      "mb": "MB"
+    },
     "unknown": "未知",
     "yes": "是"
   },
@@ -102,8 +106,8 @@
     "deviceSelect": "设备选择",
     "disasmArch": {
       "arm": "ARM",
-      "arm64": "ARM64",
       "arm_thumb": "ARM Thumb",
+      "arm64": "ARM64",
       "mips": "MIPS",
       "mips64": "MIPS64",
       "off": "关闭",
@@ -178,7 +182,6 @@
     },
     "memoryView": {
       "disasm": "反汇编:",
-      "off": "关闭",
       "placeholder": "读取内存后显示数据",
       "title": "内存视图"
     },
@@ -268,10 +271,13 @@
       "title": "设备列表"
     },
     "firmwareInfo": {
+      "createdAt": "创建时间",
       "debugOff": "关闭",
       "debugOn": "开启",
       "debugPrint": "调试打印:",
       "filePath": "文件路径:",
+      "firmwareUpdated": "固件已更新",
+      "firmwareUpdatedHint": "检测到固件文件已更新，将使用新固件烧录",
       "imageSize": "镜像大小:",
       "secureFirmware": "安全固件:",
       "secureOff": "否",
@@ -309,6 +315,60 @@
       "title": "烧录日志"
     },
     "title": "FEL 固件烧写"
+  },
+  "firmwareExtraction": {
+    "cancelling": "正在取消提取",
+    "deviceList": {
+      "extracting": "提取中",
+      "noDevice": "未发现设备",
+      "title": "设备列表"
+    },
+    "errors": {
+      "noDeviceOrOutput": "请先选择设备和输出目录",
+      "noItemsSelected": "请至少选择一个要提取的项目",
+      "queryFailed": "查询分区失败：{{error}}",
+      "startFailed": "启动提取失败：{{error}}"
+    },
+    "extractComplete": "提取完成",
+    "extractControl": {
+      "cancel": "取消",
+      "start": "开始提取",
+      "title": "提取控制",
+      "waiting": "等待提取"
+    },
+    "firmwareImage": {
+      "filePath": "文件路径",
+      "hint": "用于将 FEL 设备引导至 FES",
+      "notSelected": "未选择",
+      "requiredForFel": "FEL 模式下必须选择固件镜像",
+      "title": "固件镜像"
+    },
+    "logTitle": "日志",
+    "noLog": "暂无日志",
+    "options": {
+      "boot0": "提取 boot0",
+      "boot1": "提取 boot1",
+      "fullDump": "整片 Flash 导出",
+      "title": "附加选项"
+    },
+    "outputDir": {
+      "browse": "浏览...",
+      "notSelected": "未选择目录",
+      "title": "输出目录"
+    },
+    "partitionTable": {
+      "count": "（共 {{count}} 个分区）",
+      "empty": "暂无分区。请将设备连接到 FES 模式后刷新。",
+      "format": "格式",
+      "name": "名称",
+      "offset": "偏移",
+      "refresh": "刷新",
+      "selectAll": "全选",
+      "size": "大小",
+      "title": "分区表"
+    },
+    "preparing": "正在准备提取",
+    "starting": "开始提取固件"
   },
   "firmwareLoader": {
     "boot0": {
@@ -548,6 +608,7 @@
       "partitionsFound": "发现 {{count}} 个分区",
       "selectFirmware": "选择固件文件",
       "selectFirmwarePlaceholder": "选择 .img 固件文件...",
+      "sizeMb": "{{size}} MB",
       "starting": "开始转换...",
       "success": "转换成功",
       "title": "SPI NOR 烧录器固件转换",
@@ -732,7 +793,15 @@
     "chip": "芯片",
     "clearSelection": "清除选择",
     "config": {
-      "mixed": "混合"
+      "mixed": "混合",
+      "muxOption": "({{index}}): {{name}}",
+      "pullDown": "下拉",
+      "pullNone": "无",
+      "pullUp": "上拉"
+    },
+    "data": {
+      "high": "高电平",
+      "low": "低电平"
     },
     "device": "设备",
     "editing": "编辑中",
@@ -743,8 +812,9 @@
       "rootRequired": "需要 Root 权限才能读取 GPIO 状态",
       "scanDevices": "扫描设备失败",
       "selectDevice": "选择设备失败",
-      "unsupportedChip": "不支持的芯片型号: "
+      "unsupportedChip": "不支持的芯片型号: {{chip}}"
     },
+    "function": "功能",
     "getRoot": "获取 Root 权限",
     "noData": "暂无数据，请刷新",
     "noDevice": "无设备",
@@ -797,8 +867,10 @@
   "imageLoader": {
     "encrypted": "不支持的镜像格式或镜像已加密",
     "fileLoadFailed": "加载文件失败: {{error}}",
+    "firmwareUpdated": "固件文件已更新: {{path}}",
     "loaded": "已加载镜像: {{path}}",
     "loadFailed": "无法加载镜像文件",
+    "loadFailedWithReason": "无法加载镜像文件: {{error}}",
     "openFileFailed": "打开文件失败: {{error}}",
     "parseSysConfigFailed": "解析系统配置失败: {{error}}"
   },
@@ -836,10 +908,10 @@
     "addPartitionFailed": "添加分区失败: {{error}}",
     "allPartitionsCleared": "已清空全部分区",
     "availableStorageMedia": "可用烧录介质: {{types}}",
-    "clearPartitionsFailed": "清空分区失败: {{error}}",
     "bootImage": {
       "title": "固件选择"
     },
+    "clearPartitionsFailed": "清空分区失败: {{error}}",
     "confirmDelete": "确定要删除此分区吗?",
     "confirmResizePartition": "文件 {{path}} 小于分区大小。是否将分区从 {{oldSize}} 缩小到 {{newSize}} 扇区？",
     "deletePartitionFailed": "删除分区失败",
@@ -885,6 +957,7 @@
     "partitionEditor": {
       "actions": "操作",
       "address": "地址",
+      "alignOption": "{{size}}K ({{sectors}} 扇区对齐)",
       "clearAll": "清空全部分区",
       "completed": "已烧录",
       "confirmClearAll": "确定要清空全部分区吗？此操作不可撤销。",
@@ -897,7 +970,6 @@
       "partitionCount": "分区数",
       "reloadMbr": "重新加载 MBR",
       "sectors": "扇区数",
-      "sectorsAlign": "扇区对齐",
       "selectFile": "选择文件...",
       "title": "分区编辑器"
     },
@@ -913,10 +985,9 @@
   },
   "settings": {
     "autoScanDevices": "自动扫描设备(热插拔)",
-    "taskbarNotifications": "任务栏提醒",
     "cancel": "取消",
     "close": "✕",
-    "currentVersion": "当前版本",
+    "currentVersion": "当前版本: v{{version}}",
     "defaultFlashMode": "默认烧录模式",
     "developer": {
       "devtools": "开发者工具",
@@ -931,6 +1002,7 @@
     "save": "保存",
     "saving": "保存中...",
     "sidebarCollapsed": "侧边栏默认折叠",
+    "taskbarNotifications": "任务栏提醒",
     "themeMode": "主题模式",
     "themeStyle": "主题样式",
     "themeViewer": "主题调色板查看器",
@@ -983,7 +1055,12 @@
     "info": "信息",
     "infoMessage": "信息！这是一条信息消息。",
     "inputFields": "输入框",
+    "itemOne": "项目一",
+    "itemThree": "项目三",
+    "itemTwo": "项目二",
     "name": "名称",
+    "option2": "选项 2",
+    "option3": "选项 3",
     "pending": "待处理",
     "primaryButton": "主要按钮",
     "progress25": "进度 25%",
@@ -1005,60 +1082,6 @@
     "unselectedRadio": "未选单选框",
     "warning": "警告",
     "warningMessage": "警告！这是一条警告消息。"
-  },
-  "firmwareExtraction": {
-    "starting": "开始提取固件",
-    "cancelling": "正在取消提取",
-    "preparing": "正在准备提取",
-    "extractComplete": "提取完成",
-    "logTitle": "日志",
-    "noLog": "暂无日志",
-    "firmwareImage": {
-      "title": "固件镜像",
-      "filePath": "文件路径",
-      "notSelected": "未选择",
-      "hint": "用于将 FEL 设备引导至 FES",
-      "requiredForFel": "FEL 模式下必须选择固件镜像"
-    },
-    "deviceList": {
-      "title": "设备列表",
-      "noDevice": "未发现设备",
-      "extracting": "提取中"
-    },
-    "outputDir": {
-      "title": "输出目录",
-      "notSelected": "未选择目录",
-      "browse": "浏览..."
-    },
-    "options": {
-      "title": "附加选项",
-      "boot0": "提取 boot0",
-      "boot1": "提取 boot1",
-      "fullDump": "整片 Flash 导出"
-    },
-    "extractControl": {
-      "title": "提取控制",
-      "waiting": "等待提取",
-      "start": "开始提取",
-      "cancel": "取消"
-    },
-    "partitionTable": {
-      "title": "分区表",
-      "count": "（共 {{count}} 个分区）",
-      "selectAll": "全选",
-      "refresh": "刷新",
-      "empty": "暂无分区。请将设备连接到 FES 模式后刷新。",
-      "name": "名称",
-      "offset": "偏移",
-      "size": "大小",
-      "format": "格式"
-    },
-    "errors": {
-      "queryFailed": "查询分区失败：{{error}}",
-      "noDeviceOrOutput": "请先选择设备和输出目录",
-      "noItemsSelected": "请至少选择一个要提取的项目",
-      "startFailed": "启动提取失败：{{error}}"
-    }
   },
   "tools": {
     "adbExplorer": {
@@ -1088,10 +1111,6 @@
     "firmwareSectorFlash": {
       "description": "将 Allwinner 格式固件镜像按扇区烧写到开发板",
       "name": "扇区固件烧写"
-    },
-    "firmwareExtraction": {
-      "description": "按分区表将设备固件导出到磁盘",
-      "name": "设备固件提取"
     },
     "gpioViewer": {
       "description": "查看和配置 GPIO 引脚",

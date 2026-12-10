@@ -85,6 +85,10 @@
     "save": "Save",
     "saving": "Saving...",
     "scanning": "Scanning...",
+    "units": {
+      "gb": "GB",
+      "mb": "MB"
+    },
     "unknown": "Unknown",
     "yes": "Yes"
   },
@@ -102,8 +106,8 @@
     "deviceSelect": "Device Selection",
     "disasmArch": {
       "arm": "ARM",
-      "arm64": "ARM64",
       "arm_thumb": "ARM Thumb",
+      "arm64": "ARM64",
       "mips": "MIPS",
       "mips64": "MIPS64",
       "off": "Off",
@@ -179,7 +183,6 @@
     },
     "memoryView": {
       "disasm": "Disasm:",
-      "off": "Off",
       "placeholder": "Read memory to display data",
       "title": "Memory View"
     },
@@ -269,10 +272,13 @@
       "title": "Device List"
     },
     "firmwareInfo": {
+      "createdAt": "Created",
       "debugOff": "Off",
       "debugOn": "On",
       "debugPrint": "Debug Print:",
       "filePath": "File Path:",
+      "firmwareUpdated": "Firmware updated",
+      "firmwareUpdatedHint": "Firmware file changed; the new image will be flashed",
       "imageSize": "Image Size:",
       "secureFirmware": "Secure Firmware:",
       "secureOff": "NO",
@@ -310,6 +316,61 @@
       "title": "Flash Log"
     },
     "title": "Allwinner Firmware Flash"
+  },
+  "firmwareExtraction": {
+    "cancelling": "Cancelling extraction",
+    "deviceList": {
+      "extracting": "Extracting",
+      "noDevice": "No device found",
+      "title": "Devices"
+    },
+    "errors": {
+      "noDeviceOrOutput": "Select a device and output directory first",
+      "noItemsSelected": "Select at least one item to extract",
+      "queryFailed": "Failed to query partitions: {{error}}",
+      "startFailed": "Failed to start extraction: {{error}}"
+    },
+    "extractComplete": "Extraction complete",
+    "extractControl": {
+      "cancel": "Cancel",
+      "start": "Start Extraction",
+      "title": "Extraction Control",
+      "waiting": "Waiting to extract"
+    },
+    "firmwareImage": {
+      "filePath": "File path",
+      "hint": "Used to boot FEL devices into FES",
+      "notSelected": "Not selected",
+      "requiredForFel": "A firmware image is required for FEL mode",
+      "title": "Firmware Image"
+    },
+    "logTitle": "Log",
+    "noLog": "No log entries",
+    "options": {
+      "boot0": "Extract boot0",
+      "boot1": "Extract boot1",
+      "fullDump": "Whole flash dump",
+      "title": "Extra Options"
+    },
+    "outputDir": {
+      "browse": "Browse...",
+      "notSelected": "No directory selected",
+      "title": "Output Directory"
+    },
+    "partitionTable": {
+      "count_one": " ({{count}} partition)",
+      "count_other": " ({{count}} partitions)",
+      "empty": "No partitions. Connect a device in FES mode and refresh.",
+      "format": "Format",
+      "name": "Name",
+      "offset": "Offset",
+      "refresh": "Refresh",
+      "selectAll": "All",
+      "size": "Size",
+      "title": "Partitions"
+    },
+    "preparing": "Preparing extraction",
+    "starting": "Starting firmware extraction"
   },
   "firmwareLoader": {
     "boot0": {
@@ -555,6 +616,7 @@
       "partitionsFound_other": "Found {{count}} partitions",
       "selectFirmware": "Select Firmware File",
       "selectFirmwarePlaceholder": "Select .img firmware file...",
+      "sizeMb": "{{size}} MB",
       "starting": "Starting conversion...",
       "success": "Convert Success",
       "title": "SPI NOR Programmer Firmware Converter",
@@ -742,7 +804,15 @@
     "chip": "Chip",
     "clearSelection": "Clear Selection",
     "config": {
-      "mixed": "Mixed"
+      "mixed": "Mixed",
+      "muxOption": "({{index}}): {{name}}",
+      "pullDown": "Pull Down",
+      "pullNone": "None",
+      "pullUp": "Pull Up"
+    },
+    "data": {
+      "high": "HIGH",
+      "low": "LOW"
     },
     "device": "Device",
     "editing": "Editing",
@@ -753,8 +823,9 @@
       "rootRequired": "Root permission required to read GPIO status",
       "scanDevices": "Failed to scan devices",
       "selectDevice": "Failed to select device",
-      "unsupportedChip": "Unsupported chip model: "
+      "unsupportedChip": "Unsupported chip model: {{chip}}"
     },
+    "function": "FUNCTION",
     "getRoot": "Get Root Permission",
     "noData": "No data, please refresh",
     "noDevice": "No Device",
@@ -807,8 +878,10 @@
   "imageLoader": {
     "encrypted": "Unsupported image format or encrypted image",
     "fileLoadFailed": "Failed to load file: {{error}}",
+    "firmwareUpdated": "Firmware file updated: {{path}}",
     "loaded": "Image loaded: {{path}}",
     "loadFailed": "Failed to load image file",
+    "loadFailedWithReason": "Failed to load image file: {{error}}",
     "openFileFailed": "Failed to open file: {{error}}",
     "parseSysConfigFailed": "Failed to parse system config: {{error}}"
   },
@@ -846,10 +919,10 @@
     "addPartitionFailed": "Failed to add partition: {{error}}",
     "allPartitionsCleared": "All partitions have been cleared",
     "availableStorageMedia": "Available storage media: {{types}}",
-    "clearPartitionsFailed": "Failed to clear partitions: {{error}}",
     "bootImage": {
       "title": "Firmware Selection"
     },
+    "clearPartitionsFailed": "Failed to clear partitions: {{error}}",
     "confirmDelete": "Are you sure you want to delete this partition?",
     "confirmResizePartition": "File {{path}} is smaller than partition. Resize partition from {{oldSize}} to {{newSize}} sectors?",
     "deletePartitionFailed": "Failed to delete partition",
@@ -896,6 +969,7 @@
     "partitionEditor": {
       "actions": "Actions",
       "address": "Address",
+      "alignOption": "{{size}}K ({{sectors}} sectors aligned)",
       "clearAll": "Clear All Partitions",
       "completed": "Flashed",
       "confirmClearAll": "Are you sure you want to clear all partitions? This action cannot be undone.",
@@ -908,7 +982,6 @@
       "partitionCount": "Partitions",
       "reloadMbr": "Reload MBR",
       "sectors": "Sectors",
-      "sectorsAlign": "sectors align",
       "selectFile": "Select file...",
       "title": "Partition Editor"
     },
@@ -924,10 +997,9 @@
   },
   "settings": {
     "autoScanDevices": "Auto Scan Devices (Hot-plug)",
-    "taskbarNotifications": "Taskbar Notifications",
     "cancel": "Cancel",
     "close": "✕",
-    "currentVersion": "Current Version",
+    "currentVersion": "Current Version: v{{version}}",
     "defaultFlashMode": "Default Flash Mode",
     "developer": {
       "devtools": "Developer Tools",
@@ -942,6 +1014,7 @@
     "save": "Save",
     "saving": "Saving...",
     "sidebarCollapsed": "Sidebar Collapsed by Default",
+    "taskbarNotifications": "Taskbar Notifications",
     "themeMode": "Theme Mode",
     "themeStyle": "Theme Style",
     "themeViewer": "Theme Palette Viewer",
@@ -994,7 +1067,12 @@
     "info": "Info",
     "infoMessage": "Info! This is an info message.",
     "inputFields": "Input Fields",
+    "itemOne": "Item One",
+    "itemThree": "Item Three",
+    "itemTwo": "Item Two",
     "name": "Name",
+    "option2": "Option 2",
+    "option3": "Option 3",
     "pending": "Pending",
     "primaryButton": "Primary Button",
     "progress25": "Progress 25%",
@@ -1016,60 +1094,6 @@
     "unselectedRadio": "Unselected Radio",
     "warning": "Warning",
     "warningMessage": "Warning! This is a warning message."
-  },
-  "firmwareExtraction": {
-    "starting": "Starting firmware extraction",
-    "cancelling": "Cancelling extraction",
-    "preparing": "Preparing extraction",
-    "extractComplete": "Extraction complete",
-    "logTitle": "Log",
-    "noLog": "No log entries",
-    "firmwareImage": {
-      "title": "Firmware Image",
-      "filePath": "File path",
-      "notSelected": "Not selected",
-      "hint": "Used to boot FEL devices into FES",
-      "requiredForFel": "A firmware image is required for FEL mode"
-    },
-    "deviceList": {
-      "title": "Devices",
-      "noDevice": "No device found",
-      "extracting": "Extracting"
-    },
-    "outputDir": {
-      "title": "Output Directory",
-      "notSelected": "No directory selected",
-      "browse": "Browse..."
-    },
-    "options": {
-      "title": "Extra Options",
-      "boot0": "Extract boot0",
-      "boot1": "Extract boot1",
-      "fullDump": "Whole flash dump"
-    },
-    "extractControl": {
-      "title": "Extraction Control",
-      "waiting": "Waiting to extract",
-      "start": "Start Extraction",
-      "cancel": "Cancel"
-    },
-    "partitionTable": {
-      "title": "Partitions",
-      "count": " ({{count}} partitions)",
-      "selectAll": "All",
-      "refresh": "Refresh",
-      "empty": "No partitions. Connect a device in FES mode and refresh.",
-      "name": "Name",
-      "offset": "Offset",
-      "size": "Size",
-      "format": "Format"
-    },
-    "errors": {
-      "queryFailed": "Failed to query partitions: {{error}}",
-      "noDeviceOrOutput": "Select a device and output directory first",
-      "noItemsSelected": "Select at least one item to extract",
-      "startFailed": "Failed to start extraction: {{error}}"
-    }
   },
   "tools": {
     "adbExplorer": {
@@ -1099,10 +1123,6 @@
     "firmwareSectorFlash": {
       "description": "Flash Allwinner format firmware image to development board sector by sector",
       "name": "Sector IMG Flash"
-    },
-    "firmwareExtraction": {
-      "description": "Dump firmware from a device to disk by partition table",
-      "name": "Device Firmware Extraction"
     },
     "gpioViewer": {
       "description": "View and control GPIO pins on development board",

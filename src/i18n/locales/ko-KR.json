@@ -85,6 +85,10 @@
     "save": "저장",
     "saving": "저장 중...",
     "scanning": "스캔 중...",
+    "units": {
+      "gb": "GB",
+      "mb": "MB"
+    },
     "unknown": "알 수 없음",
     "yes": "예"
   },
@@ -102,8 +106,8 @@
     "deviceSelect": "장치 선택",
     "disasmArch": {
       "arm": "ARM",
-      "arm64": "ARM64",
       "arm_thumb": "ARM Thumb",
+      "arm64": "ARM64",
       "mips": "MIPS",
       "mips64": "MIPS64",
       "off": "끄기",
@@ -179,7 +183,6 @@
     },
     "memoryView": {
       "disasm": "디스어셈블리:",
-      "off": "끄기",
       "placeholder": "메모리를 읽으면 데이터가 표시됩니다",
       "title": "메모리 뷰"
     },
@@ -269,10 +272,13 @@
       "title": "장치 목록"
     },
     "firmwareInfo": {
+      "createdAt": "생성 시간",
       "debugOff": "끄기",
       "debugOn": "켜기",
       "debugPrint": "디버그 출력:",
       "filePath": "파일 경로:",
+      "firmwareUpdated": "펌웨어 업데이트됨",
+      "firmwareUpdatedHint": "펌웨어 파일이 변경되었습니다. 새 이미지로 플래시합니다",
       "imageSize": "이미지 크기:",
       "secureFirmware": "보안 펌웨어:",
       "secureOff": "아니요",
@@ -310,6 +316,60 @@
       "title": "플래시 로그"
     },
     "title": "FEL 펌웨어 플래시"
+  },
+  "firmwareExtraction": {
+    "cancelling": "추출 취소 중",
+    "deviceList": {
+      "extracting": "추출 중",
+      "noDevice": "장치를 찾을 수 없습니다",
+      "title": "장치"
+    },
+    "errors": {
+      "noDeviceOrOutput": "먼저 장치와 출력 디렉터리를 선택하세요",
+      "noItemsSelected": "추출할 항목을 하나 이상 선택하세요",
+      "queryFailed": "파티션 조회 실패: {{error}}",
+      "startFailed": "추출 시작 실패: {{error}}"
+    },
+    "extractComplete": "추출 완료",
+    "extractControl": {
+      "cancel": "취소",
+      "start": "추출 시작",
+      "title": "추출 제어",
+      "waiting": "추출 대기 중"
+    },
+    "firmwareImage": {
+      "filePath": "파일 경로",
+      "hint": "FEL 장치를 FES로 부팅하는 데 사용",
+      "notSelected": "선택되지 않음",
+      "requiredForFel": "FEL 모드에서는 펌웨어 이미지가 필요합니다",
+      "title": "펌웨어 이미지"
+    },
+    "logTitle": "로그",
+    "noLog": "로그가 없습니다",
+    "options": {
+      "boot0": "boot0 추출",
+      "boot1": "boot1 추출",
+      "fullDump": "전체 플래시 덤프",
+      "title": "추가 옵션"
+    },
+    "outputDir": {
+      "browse": "찾아보기...",
+      "notSelected": "디렉터리가 선택되지 않음",
+      "title": "출력 디렉터리"
+    },
+    "partitionTable": {
+      "count_other": "(총 {{count}}개 파티션)",
+      "empty": "파티션이 없습니다. 장치를 FES 모드로 연결하고 새로고침하세요.",
+      "format": "형식",
+      "name": "이름",
+      "offset": "오프셋",
+      "refresh": "새로고침",
+      "selectAll": "전체",
+      "size": "크기",
+      "title": "파티션"
+    },
+    "preparing": "추출 준비 중",
+    "starting": "펌웨어 추출 시작"
   },
   "firmwareLoader": {
     "boot0": {
@@ -555,6 +615,7 @@
       "partitionsFound_other": "{{count}}개 파티션 발견",
       "selectFirmware": "펌웨어 파일 선택",
       "selectFirmwarePlaceholder": ".img 펌웨어 파일 선택...",
+      "sizeMb": "{{size}} MB",
       "starting": "변환 시작...",
       "success": "변환 성공",
       "title": "SPI NOR 프로그래머 펌웨어 변환",
@@ -742,7 +803,15 @@
     "chip": "칩",
     "clearSelection": "선택 지우기",
     "config": {
-      "mixed": "혼합"
+      "mixed": "혼합",
+      "muxOption": "({{index}}): {{name}}",
+      "pullDown": "풀다운",
+      "pullNone": "없음",
+      "pullUp": "풀업"
+    },
+    "data": {
+      "high": "HIGH",
+      "low": "LOW"
     },
     "device": "장치",
     "editing": "편집 중",
@@ -753,8 +822,9 @@
       "rootRequired": "GPIO 상태를 읽으려면 Root 권한 필요",
       "scanDevices": "장치 스캔 실패",
       "selectDevice": "장치 선택 실패",
-      "unsupportedChip": "지원되지 않는 칩 모델: "
+      "unsupportedChip": "지원되지 않는 칩 모델: {{chip}}"
     },
+    "function": "기능",
     "getRoot": "Root 권한 획득",
     "noData": "데이터 없음, 새로고침하세요",
     "noDevice": "장치 없음",
@@ -807,8 +877,10 @@
   "imageLoader": {
     "encrypted": "지원되지 않는 이미지 형식 또는 암호화된 이미지",
     "fileLoadFailed": "파일 로드 실패: {{error}}",
+    "firmwareUpdated": "펌웨어 파일 업데이트됨: {{path}}",
     "loaded": "이미지 로드됨: {{path}}",
     "loadFailed": "이미지 파일 로드 실패",
+    "loadFailedWithReason": "이미지 파일 로드 실패: {{error}}",
     "openFileFailed": "파일 열기 실패: {{error}}",
     "parseSysConfigFailed": "시스템 설정 파싱 실패: {{error}}"
   },
@@ -846,10 +918,10 @@
     "addPartitionFailed": "파티션 추가 실패: {{error}}",
     "allPartitionsCleared": "모든 파티션 삭제됨",
     "availableStorageMedia": "사용 가능한 플래시 미디어: {{types}}",
-    "clearPartitionsFailed": "파티션 지우기 실패: {{error}}",
     "bootImage": {
       "title": "펌웨어 선택"
     },
+    "clearPartitionsFailed": "파티션 지우기 실패: {{error}}",
     "confirmDelete": "이 파티션을 삭제하시겠습니까?",
     "confirmResizePartition": "파일 {{path}}이(가) 파티션 크기보다 작습니다. 파티션을 {{oldSize}}에서 {{newSize}} 섹터로 축소하시겠습니까?",
     "deletePartitionFailed": "파티션 삭제 실패",
@@ -896,6 +968,7 @@
     "partitionEditor": {
       "actions": "작업",
       "address": "주소",
+      "alignOption": "{{size}}K ({{sectors}} 섹터 정렬)",
       "clearAll": "모든 파티션 삭제",
       "completed": "플래시됨",
       "confirmClearAll": "모든 파티션을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
@@ -908,7 +981,6 @@
       "partitionCount": "파티션 수",
       "reloadMbr": "MBR 다시 로드",
       "sectors": "섹터 수",
-      "sectorsAlign": "섹터 정렬",
       "selectFile": "파일 선택...",
       "title": "파티션 편집기"
     },
@@ -924,10 +996,9 @@
   },
   "settings": {
     "autoScanDevices": "장치 자동 스캔 (핫플러그)",
-    "taskbarNotifications": "작업 표시줄 알림",
     "cancel": "취소",
     "close": "✕",
-    "currentVersion": "현재 버전",
+    "currentVersion": "현재 버전: v{{version}}",
     "defaultFlashMode": "기본 플래시 모드",
     "developer": {
       "devtools": "개발자 도구",
@@ -942,6 +1013,7 @@
     "save": "저장",
     "saving": "저장 중...",
     "sidebarCollapsed": "사이드바 기본 접힘",
+    "taskbarNotifications": "작업 표시줄 알림",
     "themeMode": "테마 모드",
     "themeStyle": "테마 스타일",
     "themeViewer": "테마 팔레트 뷰어",
@@ -994,7 +1066,12 @@
     "info": "정보",
     "infoMessage": "정보! 이것은 정보 메시지입니다.",
     "inputFields": "입력 필드",
+    "itemOne": "항목 1",
+    "itemThree": "항목 3",
+    "itemTwo": "항목 2",
     "name": "이름",
+    "option2": "옵션 2",
+    "option3": "옵션 3",
     "pending": "대기 중",
     "primaryButton": "기본 버튼",
     "progress25": "진행률 25%",
@@ -1016,60 +1093,6 @@
     "unselectedRadio": "선택되지 않은 라디오",
     "warning": "경고",
     "warningMessage": "경고! 이것은 경고 메시지입니다."
-  },
-  "firmwareExtraction": {
-    "starting": "펌웨어 추출 시작",
-    "cancelling": "추출 취소 중",
-    "preparing": "추출 준비 중",
-    "extractComplete": "추출 완료",
-    "logTitle": "로그",
-    "noLog": "로그가 없습니다",
-    "firmwareImage": {
-      "title": "펌웨어 이미지",
-      "filePath": "파일 경로",
-      "notSelected": "선택되지 않음",
-      "hint": "FEL 장치를 FES로 부팅하는 데 사용",
-      "requiredForFel": "FEL 모드에서는 펌웨어 이미지가 필요합니다"
-    },
-    "deviceList": {
-      "title": "장치",
-      "noDevice": "장치를 찾을 수 없습니다",
-      "extracting": "추출 중"
-    },
-    "outputDir": {
-      "title": "출력 디렉터리",
-      "notSelected": "디렉터리가 선택되지 않음",
-      "browse": "찾아보기..."
-    },
-    "options": {
-      "title": "추가 옵션",
-      "boot0": "boot0 추출",
-      "boot1": "boot1 추출",
-      "fullDump": "전체 플래시 덤프"
-    },
-    "extractControl": {
-      "title": "추출 제어",
-      "waiting": "추출 대기 중",
-      "start": "추출 시작",
-      "cancel": "취소"
-    },
-    "partitionTable": {
-      "title": "파티션",
-      "count": " (파티션 {{count}}개)",
-      "selectAll": "전체",
-      "refresh": "새로고침",
-      "empty": "파티션이 없습니다. 장치를 FES 모드로 연결하고 새로고침하세요.",
-      "name": "이름",
-      "offset": "오프셋",
-      "size": "크기",
-      "format": "형식"
-    },
-    "errors": {
-      "queryFailed": "파티션 조회 실패: {{error}}",
-      "noDeviceOrOutput": "먼저 장치와 출력 디렉터리를 선택하세요",
-      "noItemsSelected": "추출할 항목을 하나 이상 선택하세요",
-      "startFailed": "추출 시작 실패: {{error}}"
-    }
   },
   "tools": {
     "adbExplorer": {
@@ -1099,10 +1122,6 @@
     "firmwareSectorFlash": {
       "description": "Allwinner 형식 펌웨어 이미지를 섹터 단위로 개발 보드에 플래시",
       "name": "섹터 펌웨어 플래시"
-    },
-    "firmwareExtraction": {
-      "description": "파티션 테이블에 따라 장치의 펌웨어를 디스크로 덤프",
-      "name": "장치 펌웨어 추출"
     },
     "gpioViewer": {
       "description": "GPIO 핀 보기 및 설정",

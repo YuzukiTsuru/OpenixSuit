@@ -85,6 +85,10 @@
     "save": "保存",
     "saving": "保存中...",
     "scanning": "スキャン中...",
+    "units": {
+      "gb": "GB",
+      "mb": "MB"
+    },
     "unknown": "不明",
     "yes": "はい"
   },
@@ -102,8 +106,8 @@
     "deviceSelect": "デバイス選択",
     "disasmArch": {
       "arm": "ARM",
-      "arm64": "ARM64",
       "arm_thumb": "ARM Thumb",
+      "arm64": "ARM64",
       "mips": "MIPS",
       "mips64": "MIPS64",
       "off": "オフ",
@@ -179,7 +183,6 @@
     },
     "memoryView": {
       "disasm": "逆アセンブル:",
-      "off": "オフ",
       "placeholder": "メモリを読み取るとデータが表示されます",
       "title": "メモリビュー"
     },
@@ -269,10 +272,13 @@
       "title": "デバイスリスト"
     },
     "firmwareInfo": {
+      "createdAt": "作成日時",
       "debugOff": "オフ",
       "debugOn": "オン",
       "debugPrint": "デバッグ出力:",
       "filePath": "ファイルパス:",
+      "firmwareUpdated": "ファームウェア更新",
+      "firmwareUpdatedHint": "ファームウェアファイルが更新されました。新しいイメージで書き込みます",
       "imageSize": "イメージサイズ:",
       "secureFirmware": "セキュアファームウェア:",
       "secureOff": "いいえ",
@@ -310,6 +316,60 @@
       "title": "書き込みログ"
     },
     "title": "FEL ファームウェア書き込み"
+  },
+  "firmwareExtraction": {
+    "cancelling": "抽出をキャンセル中",
+    "deviceList": {
+      "extracting": "抽出中",
+      "noDevice": "デバイスが見つかりません",
+      "title": "デバイス"
+    },
+    "errors": {
+      "noDeviceOrOutput": "デバイスと出力ディレクトリを先に選択してください",
+      "noItemsSelected": "抽出する項目を少なくとも1つ選択してください",
+      "queryFailed": "パーティションの取得に失敗しました：{{error}}",
+      "startFailed": "抽出の開始に失敗しました：{{error}}"
+    },
+    "extractComplete": "抽出が完了しました",
+    "extractControl": {
+      "cancel": "キャンセル",
+      "start": "抽出を開始",
+      "title": "抽出制御",
+      "waiting": "抽出待機中"
+    },
+    "firmwareImage": {
+      "filePath": "ファイルパス",
+      "hint": "FEL デバイスを FES にブートするために使用",
+      "notSelected": "選択されていません",
+      "requiredForFel": "FEL モードではファームウェアイメージが必須です",
+      "title": "ファームウェアイメージ"
+    },
+    "logTitle": "ログ",
+    "noLog": "ログはありません",
+    "options": {
+      "boot0": "boot0 を抽出",
+      "boot1": "boot1 を抽出",
+      "fullDump": "フラッシュ全体をダンプ",
+      "title": "追加オプション"
+    },
+    "outputDir": {
+      "browse": "参照...",
+      "notSelected": "ディレクトリが選択されていません",
+      "title": "出力ディレクトリ"
+    },
+    "partitionTable": {
+      "count_other": "（全 {{count}} パーティション）",
+      "empty": "パーティションがありません。デバイスを FES モードで接続して更新してください。",
+      "format": "形式",
+      "name": "名前",
+      "offset": "オフセット",
+      "refresh": "更新",
+      "selectAll": "全て",
+      "size": "サイズ",
+      "title": "パーティション"
+    },
+    "preparing": "抽出を準備中",
+    "starting": "ファームウェア抽出を開始"
   },
   "firmwareLoader": {
     "boot0": {
@@ -555,6 +615,7 @@
       "partitionsFound_other": "{{count}}個のパーティションを発見",
       "selectFirmware": "ファームウェアファイルを選択",
       "selectFirmwarePlaceholder": ".img ファームウェアファイルを選択...",
+      "sizeMb": "{{size}} MB",
       "starting": "変換を開始...",
       "success": "変換成功",
       "title": "SPI NOR 書き込み用ファームウェア変換",
@@ -742,7 +803,15 @@
     "chip": "チップ",
     "clearSelection": "選択をクリア",
     "config": {
-      "mixed": "混合"
+      "mixed": "混合",
+      "muxOption": "({{index}}): {{name}}",
+      "pullDown": "プルダウン",
+      "pullNone": "なし",
+      "pullUp": "プルアップ"
+    },
+    "data": {
+      "high": "HIGH",
+      "low": "LOW"
     },
     "device": "デバイス",
     "editing": "編集中",
@@ -753,8 +822,9 @@
       "rootRequired": "GPIO ステータスを読み取るには Root 権限が必要です",
       "scanDevices": "デバイスのスキャンに失敗しました",
       "selectDevice": "デバイスの選択に失敗しました",
-      "unsupportedChip": "サポートされていないチップモデル: "
+      "unsupportedChip": "サポートされていないチップモデル: {{chip}}"
     },
+    "function": "機能",
     "getRoot": "Root 権限を取得",
     "noData": "データがありません。更新してください",
     "noDevice": "デバイスなし",
@@ -807,8 +877,10 @@
   "imageLoader": {
     "encrypted": "サポートされていないイメージ形式または暗号化されたイメージ",
     "fileLoadFailed": "ファイルの読み込みに失敗しました: {{error}}",
+    "firmwareUpdated": "ファームウェアファイルを更新しました: {{path}}",
     "loaded": "イメージを読み込みました: {{path}}",
     "loadFailed": "イメージファイルの読み込みに失敗しました",
+    "loadFailedWithReason": "イメージファイルの読み込みに失敗しました: {{error}}",
     "openFileFailed": "ファイルを開けませんでした: {{error}}",
     "parseSysConfigFailed": "システム設定の解析に失敗しました: {{error}}"
   },
@@ -846,10 +918,10 @@
     "addPartitionFailed": "パーティションの追加に失敗しました: {{error}}",
     "allPartitionsCleared": "すべてのパーティションをクリアしました",
     "availableStorageMedia": "利用可能な書き込みメディア: {{types}}",
-    "clearPartitionsFailed": "パーティションのクリアに失敗しました: {{error}}",
     "bootImage": {
       "title": "ファームウェア選択"
     },
+    "clearPartitionsFailed": "パーティションのクリアに失敗しました: {{error}}",
     "confirmDelete": "このパーティションを削除しますか？",
     "confirmResizePartition": "ファイル {{path}} はパーティションサイズより小さいです。パーティションを {{oldSize}} から {{newSize}} セクタに縮小しますか？",
     "deletePartitionFailed": "パーティションの削除に失敗しました",
@@ -896,6 +968,7 @@
     "partitionEditor": {
       "actions": "操作",
       "address": "アドレス",
+      "alignOption": "{{size}}K ({{sectors}} セクタ整列)",
       "clearAll": "すべてのパーティションをクリア",
       "completed": "書き込み済み",
       "confirmClearAll": "すべてのパーティションをクリアしますか？この操作は元に戻せません。",
@@ -908,7 +981,6 @@
       "partitionCount": "パーティション数",
       "reloadMbr": "MBR を再読み込み",
       "sectors": "セクタ数",
-      "sectorsAlign": "セクタアライメント",
       "selectFile": "ファイルを選択...",
       "title": "パーティションエディタ"
     },
@@ -924,10 +996,9 @@
   },
   "settings": {
     "autoScanDevices": "デバイスの自動スキャン (ホットプラグ)",
-    "taskbarNotifications": "タスクバー通知",
     "cancel": "キャンセル",
     "close": "✕",
-    "currentVersion": "現在のバージョン",
+    "currentVersion": "現在のバージョン: v{{version}}",
     "defaultFlashMode": "デフォルト書き込みモード",
     "developer": {
       "devtools": "開発者ツール",
@@ -942,6 +1013,7 @@
     "save": "保存",
     "saving": "保存中...",
     "sidebarCollapsed": "サイドバーをデフォルトで折りたたむ",
+    "taskbarNotifications": "タスクバー通知",
     "themeMode": "テーマモード",
     "themeStyle": "テーマスタイル",
     "themeViewer": "テーマパレットビューア",
@@ -994,7 +1066,12 @@
     "info": "情報",
     "infoMessage": "情報！これは情報メッセージです。",
     "inputFields": "入力フィールド",
+    "itemOne": "項目 1",
+    "itemThree": "項目 3",
+    "itemTwo": "項目 2",
     "name": "名前",
+    "option2": "オプション 2",
+    "option3": "オプション 3",
     "pending": "保留中",
     "primaryButton": "プライマリボタン",
     "progress25": "進捗 25%",
@@ -1016,60 +1093,6 @@
     "unselectedRadio": "未選択ラジオ",
     "warning": "警告",
     "warningMessage": "警告！これは警告メッセージです。"
-  },
-  "firmwareExtraction": {
-    "starting": "ファームウェア抽出を開始",
-    "cancelling": "抽出をキャンセル中",
-    "preparing": "抽出を準備中",
-    "extractComplete": "抽出が完了しました",
-    "logTitle": "ログ",
-    "noLog": "ログはありません",
-    "firmwareImage": {
-      "title": "ファームウェアイメージ",
-      "filePath": "ファイルパス",
-      "notSelected": "選択されていません",
-      "hint": "FEL デバイスを FES にブートするために使用",
-      "requiredForFel": "FEL モードではファームウェアイメージが必須です"
-    },
-    "deviceList": {
-      "title": "デバイス",
-      "noDevice": "デバイスが見つかりません",
-      "extracting": "抽出中"
-    },
-    "outputDir": {
-      "title": "出力ディレクトリ",
-      "notSelected": "ディレクトリが選択されていません",
-      "browse": "参照..."
-    },
-    "options": {
-      "title": "追加オプション",
-      "boot0": "boot0 を抽出",
-      "boot1": "boot1 を抽出",
-      "fullDump": "フラッシュ全体をダンプ"
-    },
-    "extractControl": {
-      "title": "抽出制御",
-      "waiting": "抽出待機中",
-      "start": "抽出を開始",
-      "cancel": "キャンセル"
-    },
-    "partitionTable": {
-      "title": "パーティション",
-      "count": "（{{count}} パーティション）",
-      "selectAll": "全て",
-      "refresh": "更新",
-      "empty": "パーティションがありません。デバイスを FES モードで接続して更新してください。",
-      "name": "名前",
-      "offset": "オフセット",
-      "size": "サイズ",
-      "format": "形式"
-    },
-    "errors": {
-      "queryFailed": "パーティションの取得に失敗しました：{{error}}",
-      "noDeviceOrOutput": "デバイスと出力ディレクトリを先に選択してください",
-      "noItemsSelected": "抽出する項目を少なくとも1つ選択してください",
-      "startFailed": "抽出の開始に失敗しました：{{error}}"
-    }
   },
   "tools": {
     "adbExplorer": {
@@ -1099,10 +1122,6 @@
     "firmwareSectorFlash": {
       "description": "Allwinner 形式ファームウェアイメージをセクタ単位で開発ボードに書き込む",
       "name": "セクタファームウェア書き込み"
-    },
-    "firmwareExtraction": {
-      "description": "パーティションテーブルに従ってデバイスのファームウェアをディスクにダンプ",
-      "name": "デバイスファームウェア抽出"
     },
     "gpioViewer": {
       "description": "GPIO ピンの表示と設定",

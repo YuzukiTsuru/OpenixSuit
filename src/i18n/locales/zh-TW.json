@@ -85,6 +85,10 @@
     "save": "儲存",
     "saving": "儲存中...",
     "scanning": "掃描中...",
+    "units": {
+      "gb": "GB",
+      "mb": "MB"
+    },
     "unknown": "未知",
     "yes": "是"
   },
@@ -102,8 +106,8 @@
     "deviceSelect": "裝置選擇",
     "disasmArch": {
       "arm": "ARM",
-      "arm64": "ARM64",
       "arm_thumb": "ARM Thumb",
+      "arm64": "ARM64",
       "mips": "MIPS",
       "mips64": "MIPS64",
       "off": "關閉",
@@ -179,7 +183,6 @@
     },
     "memoryView": {
       "disasm": "反組譯:",
-      "off": "關閉",
       "placeholder": "讀取記憶體後顯示資料",
       "title": "記憶體檢視"
     },
@@ -269,10 +272,13 @@
       "title": "裝置列表"
     },
     "firmwareInfo": {
+      "createdAt": "建立時間",
       "debugOff": "關閉",
       "debugOn": "開啟",
       "debugPrint": "除錯列印:",
       "filePath": "檔案路徑:",
+      "firmwareUpdated": "韌體已更新",
+      "firmwareUpdatedHint": "偵測到韌體檔案已更新，將使用新韌體燒錄",
       "imageSize": "映像大小:",
       "secureFirmware": "安全韌體:",
       "secureOff": "否",
@@ -310,6 +316,60 @@
       "title": "燒錄日誌"
     },
     "title": "FEL 韌體燒錄"
+  },
+  "firmwareExtraction": {
+    "cancelling": "正在取消提取",
+    "deviceList": {
+      "extracting": "提取中",
+      "noDevice": "未發現裝置",
+      "title": "裝置列表"
+    },
+    "errors": {
+      "noDeviceOrOutput": "請先選擇裝置與輸出目錄",
+      "noItemsSelected": "請至少選擇一個要提取的項目",
+      "queryFailed": "查詢分區失敗：{{error}}",
+      "startFailed": "啟動提取失敗：{{error}}"
+    },
+    "extractComplete": "提取完成",
+    "extractControl": {
+      "cancel": "取消",
+      "start": "開始提取",
+      "title": "提取控制",
+      "waiting": "等待提取"
+    },
+    "firmwareImage": {
+      "filePath": "檔案路徑",
+      "hint": "用於將 FEL 裝置引導至 FES",
+      "notSelected": "未選擇",
+      "requiredForFel": "FEL 模式下必須選擇韌體映像",
+      "title": "韌體映像"
+    },
+    "logTitle": "日誌",
+    "noLog": "暫無日誌",
+    "options": {
+      "boot0": "提取 boot0",
+      "boot1": "提取 boot1",
+      "fullDump": "整片 Flash 匯出",
+      "title": "附加選項"
+    },
+    "outputDir": {
+      "browse": "瀏覽...",
+      "notSelected": "未選擇目錄",
+      "title": "輸出目錄"
+    },
+    "partitionTable": {
+      "count_other": "（共 {{count}} 個分區）",
+      "empty": "暫無分區。請將裝置連線到 FES 模式後重新整理。",
+      "format": "格式",
+      "name": "名稱",
+      "offset": "偏移",
+      "refresh": "重新整理",
+      "selectAll": "全選",
+      "size": "大小",
+      "title": "分區表"
+    },
+    "preparing": "正在準備提取",
+    "starting": "開始提取韌體"
   },
   "firmwareLoader": {
     "boot0": {
@@ -556,6 +616,7 @@
       "partitionsFound_other": "發現 {{count}} 個分割區",
       "selectFirmware": "選擇韌體檔案",
       "selectFirmwarePlaceholder": "選擇 .img 韌體檔案...",
+      "sizeMb": "{{size}} MB",
       "starting": "開始轉換...",
       "success": "轉換成功",
       "title": "SPI NOR 燒錄器韌體轉換",
@@ -743,7 +804,15 @@
     "chip": "晶片",
     "clearSelection": "清除選擇",
     "config": {
-      "mixed": "混合"
+      "mixed": "混合",
+      "muxOption": "({{index}}): {{name}}",
+      "pullDown": "下拉",
+      "pullNone": "無",
+      "pullUp": "上拉"
+    },
+    "data": {
+      "high": "高電平",
+      "low": "低電平"
     },
     "device": "裝置",
     "editing": "編輯中",
@@ -754,8 +823,9 @@
       "rootRequired": "需要 Root 權限才能讀取 GPIO 狀態",
       "scanDevices": "掃描裝置失敗",
       "selectDevice": "選擇裝置失敗",
-      "unsupportedChip": "不支援的晶片型號: "
+      "unsupportedChip": "不支援的晶片型號: {{chip}}"
     },
+    "function": "功能",
     "getRoot": "取得 Root 權限",
     "noData": "暫無資料，請重新整理",
     "noDevice": "無裝置",
@@ -808,8 +878,10 @@
   "imageLoader": {
     "encrypted": "不支援的映像格式或映像已加密",
     "fileLoadFailed": "載入檔案失敗: {{error}}",
+    "firmwareUpdated": "韌體檔案已更新: {{path}}",
     "loaded": "已載入映像: {{path}}",
     "loadFailed": "無法載入映像檔案",
+    "loadFailedWithReason": "無法載入映像檔案: {{error}}",
     "openFileFailed": "開啟檔案失敗: {{error}}",
     "parseSysConfigFailed": "解析系統設定失敗: {{error}}"
   },
@@ -847,10 +919,10 @@
     "addPartitionFailed": "新增分割區失敗: {{error}}",
     "allPartitionsCleared": "已清空全部分割區",
     "availableStorageMedia": "可用燒錄媒介: {{types}}",
-    "clearPartitionsFailed": "清空分割區失敗: {{error}}",
     "bootImage": {
       "title": "韌體選擇"
     },
+    "clearPartitionsFailed": "清空分割區失敗: {{error}}",
     "confirmDelete": "確定要刪除此分割區嗎？",
     "confirmResizePartition": "檔案 {{path}} 小於分割區大小。是否將分割區從 {{oldSize}} 縮小到 {{newSize}} 磁區？",
     "deletePartitionFailed": "刪除分割區失敗",
@@ -897,6 +969,7 @@
     "partitionEditor": {
       "actions": "操作",
       "address": "位址",
+      "alignOption": "{{size}}K ({{sectors}} 磁區對齊)",
       "clearAll": "清空全部分割區",
       "completed": "已燒錄",
       "confirmClearAll": "確定要清空全部分割區嗎？此操作不可復原。",
@@ -909,7 +982,6 @@
       "partitionCount": "分割區數",
       "reloadMbr": "重新載入 MBR",
       "sectors": "磁區數",
-      "sectorsAlign": "磁區對齊",
       "selectFile": "選擇檔案...",
       "title": "分割區編輯器"
     },
@@ -925,10 +997,9 @@
   },
   "settings": {
     "autoScanDevices": "自動掃描裝置（熱插拔）",
-    "taskbarNotifications": "工作列提醒",
     "cancel": "取消",
     "close": "✕",
-    "currentVersion": "目前版本",
+    "currentVersion": "目前版本: v{{version}}",
     "defaultFlashMode": "預設燒錄模式",
     "developer": {
       "devtools": "開發者工具",
@@ -943,6 +1014,7 @@
     "save": "儲存",
     "saving": "儲存中...",
     "sidebarCollapsed": "側邊欄預設折疊",
+    "taskbarNotifications": "工作列提醒",
     "themeMode": "主題模式",
     "themeStyle": "主題樣式",
     "themeViewer": "主題調色盤檢視器",
@@ -995,7 +1067,12 @@
     "info": "資訊",
     "infoMessage": "資訊！這是一條資訊訊息。",
     "inputFields": "輸入欄位",
+    "itemOne": "項目一",
+    "itemThree": "項目三",
+    "itemTwo": "項目二",
     "name": "名稱",
+    "option2": "選項 2",
+    "option3": "選項 3",
     "pending": "待處理",
     "primaryButton": "主要按鈕",
     "progress25": "進度 25%",
@@ -1017,60 +1094,6 @@
     "unselectedRadio": "未選選項按鈕",
     "warning": "警告",
     "warningMessage": "警告！這是一條警告訊息。"
-  },
-  "firmwareExtraction": {
-    "starting": "開始提取韌體",
-    "cancelling": "正在取消提取",
-    "preparing": "正在準備提取",
-    "extractComplete": "提取完成",
-    "logTitle": "日誌",
-    "noLog": "暫無日誌",
-    "firmwareImage": {
-      "title": "韌體映像",
-      "filePath": "檔案路徑",
-      "notSelected": "未選擇",
-      "hint": "用於將 FEL 裝置引導至 FES",
-      "requiredForFel": "FEL 模式下必須選擇韌體映像"
-    },
-    "deviceList": {
-      "title": "裝置列表",
-      "noDevice": "未發現裝置",
-      "extracting": "提取中"
-    },
-    "outputDir": {
-      "title": "輸出目錄",
-      "notSelected": "未選擇目錄",
-      "browse": "瀏覽..."
-    },
-    "options": {
-      "title": "附加選項",
-      "boot0": "提取 boot0",
-      "boot1": "提取 boot1",
-      "fullDump": "整片 Flash 匯出"
-    },
-    "extractControl": {
-      "title": "提取控制",
-      "waiting": "等待提取",
-      "start": "開始提取",
-      "cancel": "取消"
-    },
-    "partitionTable": {
-      "title": "分區表",
-      "count": "（共 {{count}} 個分區）",
-      "selectAll": "全選",
-      "refresh": "重新整理",
-      "empty": "暫無分區。請將裝置連線到 FES 模式後重新整理。",
-      "name": "名稱",
-      "offset": "偏移",
-      "size": "大小",
-      "format": "格式"
-    },
-    "errors": {
-      "queryFailed": "查詢分區失敗：{{error}}",
-      "noDeviceOrOutput": "請先選擇裝置與輸出目錄",
-      "noItemsSelected": "請至少選擇一個要提取的項目",
-      "startFailed": "啟動提取失敗：{{error}}"
-    }
   },
   "tools": {
     "adbExplorer": {
@@ -1100,10 +1123,6 @@
     "firmwareSectorFlash": {
       "description": "將 Allwinner 格式韌體映像按磁區燒錄到開發板",
       "name": "磁區韌體燒錄"
-    },
-    "firmwareExtraction": {
-      "description": "依分區表將裝置韌體匯出到磁碟",
-      "name": "裝置韌體提取"
     },
     "gpioViewer": {
       "description": "檢視和設定 GPIO 引腳",

@@ -1,3 +1,40 @@
+## OpenixSuit v0.6.0
+
+### Changes
+- chore(release): prepare 0.6.0 (a4a7e55)
+- ci: free runner disk space before Rust checks (d17dcc5)
+- fix(rust): resolve clippy dead-code and doc-comment warnings (de09fa2)
+- fix(build): align Tauri versions and bundle libusb reliably (5d55541)
+- fix(dev): move Vite dev server off Hyper-V reserved port 1420 (56c713d)
+- refactor(ui): consolidate shared hooks, CoreUI DeviceList/LogPanel/TaskProgressBar, and ADBExplorer hooks (f3cc536)
+- refactor(api): flatten 6 frontend middle layers into thin src/api and remove empty page wrappers (3263db4)
+- refactor(contract): deduplicate Rust backend and unify camelCase IPC contracts (61371ed)
+- refactor(ipc): replace byte-bouncing commands with path-based firmware APIs and MbrSpec (d72089e)
+- refactor(ipc): remove 52 unused IPC commands and dead binary utilities (57769c0)
+- fix(chips): align pinctrl versions with BSP hw_info table (5adf063)
+- feat(chips): generate chip configs from pinctrl drivers (44258f7)
+- chore(deps): remove unused plugins/crates and align release workflow with npm (eb0c8c2)
+- feat(firmware-downloader): move firmware creation time next to filename badge (89a5b0b)
+- fix(ui): remove global confirm handler, guard async races, and improve accessibility (e3186c3)
+- fix(frontend-core): fix IPC/hotplug cleanup, flash callback routing, and settings sync (3df66c0)
+- perf(editor): lazy-load Monaco editor to split main frontend bundle (d0a421c)
+- fix(backend): harden firmware, DTB, diskpart, disasm, packer, file, and proxy modules (9b23ee6)
+- fix(adb): add safe adb_copy_path command and harden ADB file transfers (4833c0a)
+- fix(flash): eliminate blocking I/O, integer overflows, and panics in flash pipeline (917bc6c)
+- fix(efex): harden EFEX/hotplug commands and stream FEL file writes (ad24706)
+- fix(clippy): avoid needless range loop in MBR recalculation (7584f13)
+- fix(mass): assign slots by unique device path (eebb3d7)
+- add more theme default (88649c6)
+- feat(firmware-downloader): show firmware creation time and flag refreshed images (fbbdee0)
+- fix(dtb): port U-Boot fdt_print heuristics for DTS output (6e9508f)
+- chore(quality): fix lint/clippy and restore Rust CI gate (7244e3b)
+- chore: upgrade dependencies (c2cc908)
+- fix(hotplug): refresh device list after flashing (afc373e)
+- chore: update Tauri frontend dependencies (c129bad)
+- chore: remove adb_client submodule (733221a)
+- fix(fel): update U-Boot transfer logic to preserve fixed configuration slots (8f3b9ad)
+- chore: update frontend and Rust dependencies (793c0b8)
+
 ## OpenixSuit v0.5.3
 
 ### Changes

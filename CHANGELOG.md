@@ -1,3 +1,9 @@
+## OpenixSuit v0.6.1
+
+### Changes
+- chore(release): prepare 0.6.1 (7c6a59b)
+- fix(firmware-downloader): highlight firmware updates with alternating created-at colors (4b4eecf)
+
 ## OpenixSuit v0.6.0
 
 ### Changes

@@ -277,7 +277,6 @@
       "debugOn": "On",
       "debugPrint": "Debug Print:",
       "filePath": "File Path:",
-      "firmwareUpdated": "Firmware updated",
       "firmwareUpdatedHint": "Firmware file changed; the new image will be flashed",
       "imageSize": "Image Size:",
       "secureFirmware": "Secure Firmware:",

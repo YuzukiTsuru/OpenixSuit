@@ -277,7 +277,6 @@
       "debugOn": "開啟",
       "debugPrint": "除錯列印:",
       "filePath": "檔案路徑:",
-      "firmwareUpdated": "韌體已更新",
       "firmwareUpdatedHint": "偵測到韌體檔案已更新，將使用新韌體燒錄",
       "imageSize": "映像大小:",
       "secureFirmware": "安全韌體:",

@@ -276,7 +276,6 @@
       "debugOn": "开启",
       "debugPrint": "调试打印:",
       "filePath": "文件路径:",
-      "firmwareUpdated": "固件已更新",
       "firmwareUpdatedHint": "检测到固件文件已更新，将使用新固件烧录",
       "imageSize": "镜像大小:",
       "secureFirmware": "安全固件:",

@@ -277,7 +277,6 @@
       "debugOn": "オン",
       "debugPrint": "デバッグ出力:",
       "filePath": "ファイルパス:",
-      "firmwareUpdated": "ファームウェア更新",
       "firmwareUpdatedHint": "ファームウェアファイルが更新されました。新しいイメージで書き込みます",
       "imageSize": "イメージサイズ:",
       "secureFirmware": "セキュアファームウェア:",

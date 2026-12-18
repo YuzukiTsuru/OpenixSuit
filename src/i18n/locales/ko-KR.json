@@ -277,7 +277,6 @@
       "debugOn": "켜기",
       "debugPrint": "디버그 출력:",
       "filePath": "파일 경로:",
-      "firmwareUpdated": "펌웨어 업데이트됨",
       "firmwareUpdatedHint": "펌웨어 파일이 변경되었습니다. 새 이미지로 플래시합니다",
       "imageSize": "이미지 크기:",
       "secureFirmware": "보안 펌웨어:",
